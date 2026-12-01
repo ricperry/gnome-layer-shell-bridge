@@ -1,0 +1,10 @@
+/* Private pipe opcodes. Commands and records are separate namespaces. */
+enum bridge_command { LSI_MOTION = 1, LSI_BUTTON = 2, LSI_AXIS = 3,
+  LSI_FOCUS = 4, LSI_OUTPUT = 8, LSI_KEYBOARD_FOCUS = 9, LSI_KEY = 10,
+  LSI_MODIFIERS = 11, LSI_POPUP_DISMISS = 12, LSI_PAINT = 13,
+  LSI_TEXT = 14, LSI_TOUCH_DOWN = 15, LSI_TOUCH_MOTION = 16,
+  LSI_TOUCH_UP = 17, LSI_TOUCH_CANCEL = 18 };
+enum bridge_record { LSB_IMAGE = 0, LSB_REMOVE = 1, LSB_STATE = 2,
+  LSB_CURSOR_IMAGE = 3, LSB_CURSOR = 4, LSB_VIEWPORT = 5,
+  LSB_KEYBOARD = 6, LSB_POPUP_GRAB = 7, LSB_PATCH = 8, LSB_PAINT = 9,
+  LSB_TEXT = 10, LSB_TOUCH = 11 };

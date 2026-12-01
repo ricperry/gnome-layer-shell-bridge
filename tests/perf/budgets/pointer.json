@@ -1,0 +1,24 @@
+{
+  "method": "Base ceilings use repeated native-input scene. Shell receives one additional allowance equal to the measured cost of adding this input to the native scene. Helper switch allowance adds two wakes per injected event (read and response), plus the native idle/noise allowance. Frame-time, RSS and helper CPU ceilings are unchanged. Passive ceilings remain independent.",
+  "extra_shell": {
+    "voluntary_switches_per_s": 248.7394371231743,
+    "cpu_percent_one_core": 1.873993023504944
+  },
+  "peak_injected_events_per_s": 66.47197995827162,
+  "ceilings": {
+    "interactive-fullscreen": {
+      "shell": {
+        "cpu_percent_one_core": 6.3723479024448615,
+        "voluntary_switches_per_s": 825.8577249550806,
+        "rss_peak_kib": 266596
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 153.0,
+        "rss_peak_kib": 18852
+      },
+      "p95_ms": 18.3766,
+      "p99_ms": 18.454700000000003
+    }
+  }
+}

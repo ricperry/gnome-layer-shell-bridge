@@ -1,0 +1,197 @@
+{
+  "host": "Fedora 45, GNOME Shell 51.1, Ryzen 9 5900X, Radeon RX 6900 XT. Standard matched tests use llvmpipe in private headless GNOME; animation uses AMD renderD128.",
+  "frozen_baselines": {
+    "passive": "perf-baseline-corrected-qryr32tj",
+    "pointer": "perf-native-input-baseline-8vbqoz30",
+    "keyboard": "perf-native-keyboard-baseline-o5avq8e7",
+    "popup": "perf-native-popup-baseline-nradstdd",
+    "touch": "perf-native-touch-baseline-yot0uc0b",
+    "animation": "perf-animation-baseline",
+    "ime": "perf-native-ime-baseline-0sc6bl4q",
+    "amd_passive": "perf-amd-native-baseline-gc35qxe8"
+  },
+  "milestones": {
+    "req-002-004": {
+      "package": "milestones/req-002-004.zip",
+      "passive": "perf-pointer-milestone-1y7_y5ow",
+      "pointer": "perf-pointer-active-ese_hlaf",
+      "functional": "gnome-verification-81pmfwx2",
+      "package_sha256": "46ea5e33bd113eaeff4467f947c06757987c58828a41e66e94774d27f67e382f",
+      "renderer_sha256": "3193faaac4fcd3ed2305bf3a61ee06644c6367d7d753e85886ab4e7558f75e12"
+    },
+    "req-003": {
+      "package": "milestones/req-003.zip",
+      "passive": "perf-outputs-milestone-5726grdw",
+      "pointer": "perf-outputs-active-94xj4v0i",
+      "functional": "output-verification-uds1gts0",
+      "package_sha256": "d6b37113968c4ed34a93cfbc0c9779cea4e6840c18fb35008aa648e282f66d0e",
+      "renderer_sha256": "b1db9dcb83e066f2210bf7b1425d1811e35c74114b12dade485c7587631aa930"
+    },
+    "req-005": {
+      "package": "milestones/req-005.zip",
+      "passive": "perf-req-005-passive-7ue8wf2k",
+      "pointer": "perf-req-005-pointer-uoyl0usd",
+      "keyboard": "perf-req-005-keyboard-0ilr74_t",
+      "functional": "chat-verification-1qmgvfk7",
+      "notes": "Original keyboard run exceeded frozen Shell CPU and RSS ceilings. All key deliveries, frame time, and the passive and pointer budgets passed.",
+      "package_sha256": "debb5d485f60548b92d73286762a7703d49cd1f5f29f4025d35bc112f6a7346c",
+      "renderer_sha256": "ca7c37b2e54552eadad8ffb93a97f88b133ee1d73093b96229d51bbb351b65b7"
+    },
+    "req-006": {
+      "package": "milestones/req-006.zip",
+      "package_sha256": "c8d7b1f84fccd765e26944987c5c194ef5e784405177b3e8c314b52d52c2c951",
+      "renderer_sha256": "ba7908bea3c74fe7b2d93347a1c348f2795fc4541a059f2dca90dcc4bfebf6a2",
+      "functional": "gnome-verification-2qzgoopg",
+      "outputs": "output-verification-5agx89vs",
+      "keyboard_functional": "chat-verification-1sm23l8p",
+      "passive": "perf-req-006-passive-zoss69iu",
+      "notes": "Passive frozen limits passed. Incomplete first pointer process (perf-req-006-pointer-m9_69nv2) was interrupted after its first sample; isolated session exited and that partial run is excluded. Pointer and menu limits passed. The previous full-image reader again exceeded the original typing CPU/RSS ceilings (3.623%, 294036 KiB).",
+      "pointer": "perf-req-006-pointer-ilp74ioi",
+      "keyboard": "perf-req-006-keyboard-nkpbcjik",
+      "popup": "perf-req-006-popup-32gm2u7x"
+    },
+    "req-008": {
+      "package": "milestones/req-008.zip",
+      "package_sha256": "eb33edce56f0580b384f80bf8e679799b5a73ee3cee474256109e2ab55dae686",
+      "renderer_sha256": "522a93508c9b9b36a39f8a2cd66d7f44f95a98cbe90e19db11965e8abb054bfc",
+      "functional": "gnome-verification-y5iq65zz",
+      "outputs": "output-verification-bj9ebt1d",
+      "keyboard_functional": "chat-verification-_vvrwsy_",
+      "notes": "Initial functional package passed Fedora wob 0.15.1 and locked SDL checks, failed upstream wob 0.16 frame callback due to StageView layout API. Superseded by req-008-r1."
+    },
+    "req-008-r1": {
+      "package": "milestones/req-008-r1.zip",
+      "package_sha256": "68064a8ae55c218f82d3d7d94cddb8542366a4256cff9cefca8a14d55c3a4a9d",
+      "renderer_sha256": "522a93508c9b9b36a39f8a2cd66d7f44f95a98cbe90e19db11965e8abb054bfc",
+      "animation": "perf-animation-req008-layout-probe",
+      "notes": "Only paint.js differs from req-008. Corrected layout property verified on hardware against unmodified upstream wob 0.16. All three pointer samples and exact toggle checks were written before the outer suite lost stdout; comparison recomputed from the complete results against the original locked ceilings.",
+      "passive": "perf-req-008-r1-passive-1kmkubgg",
+      "pointer": "perf-req-008-r1-pointer-_czzn2y_",
+      "keyboard": "perf-req-008-r1-keyboard-38nakrkw",
+      "popup": "perf-req-008-r1-popup-al2nyxe8"
+    },
+    "req-007": {
+      "package": "milestones/req-007.zip",
+      "package_sha256": "1df0a7023d1c147bb917148443df30d0c6fa9f6cfa4339610d27f5433af8b464",
+      "renderer_sha256": "9762bee31f9aebc85c2abe8342503287bf120a567c12512cb23c80ed66390ea2",
+      "functional": "gnome-verification-e0dp__ac",
+      "outputs": "output-verification-_fsk2oxr",
+      "keyboard_functional": "chat-verification-21mbfub6",
+      "ime_touch_functional": "p7-verification-868t0aq7",
+      "keyboard": "perf-req-007-keyboard-p8ens_bn",
+      "ime": "perf-req-007-ime-wgcsmk8z",
+      "touch": "perf-req-007-touch-8l9wq6rr",
+      "pointer": "perf-req-007-pointer-qff29irn",
+      "popup": "perf-req-007-popup-acy3npzr",
+      "glyph_validation": "scale-image-verification-m3xrnilg",
+      "passive": "perf-req-007-passive-hlneefl7",
+      "amd_passive": "perf-req-007-amd_passive-qef2x2_5",
+      "animation": "perf-animation-final",
+      "composed_pixels": "frame-identity-final-49jc9h9s",
+      "direct_waits_and_200_cycles": "wakes-final-f9hfk2ln",
+      "clean_package": "build-verification-ha57_o_r",
+      "outputs_with_glyph_regression": "output-verification-tf989ku7"
+    }
+  },
+  "supplemental": {
+    "initial_composed_pixels": "frame-identity-baseline-bzx9oly2",
+    "original_poll_partial": "wakes-original-mpa38t8u",
+    "original_poll_note": "Intentionally stopped after five complete supplemental samples for the P5 author. Standard frozen passive comparisons use the full 18-sample original baseline.",
+    "allocation_probes": {
+      "buffered_direct_gbytes": "perf-keyboard-native-buffer-probe-kew20j23",
+      "buffered_peek_reused_texture": "perf-keyboard-reuse-texture-probe-k41i3mjl",
+      "note": "Both reduced peak RSS under ceiling. Their first samples still exceeded the old CPU budget during garbage collection.",
+      "buffered_cropped_damage": "perf-keyboard-damage-probe-qsodlabz",
+      "cropped_result": "All frozen keyboard budgets passed for the isolated prototype. 64 inputs in every repeat.",
+      "small_nonblocking_write": "perf-keyboard-pollable-write-eg_knt_t"
+    },
+    "original_ime_counter": "perf-native-ime-baseline-_qt4niwj (excluded; GTK changed notifications also report unmodified text during preedit; transition-based counter used before all comparison repeats)",
+    "blocked_two_clients": {
+      "workload": "100 full-color commits per independent client into a stalled stdout reader; retire one, map its replacement, drain and verify IDs/colors.",
+      "pre_pacing": {
+        "package_sha256": "d6b37113968c4ed34a93cfbc0c9779cea4e6840c18fb35008aa648e282f66d0e",
+        "transmitted": 201,
+        "surviving_client_images": 100,
+        "rss_before_kib": 3228,
+        "rss_blocked_kib": 15736,
+        "no_resurrection": true
+      },
+      "pacing": {
+        "package_sha256": "ce6a24e2a3c5f7a52c40873c8ad68598241e0251d34055067326eb5d981c58e5",
+        "transmitted": 4,
+        "surviving_client_images": 1,
+        "rss_before_kib": 3424,
+        "rss_blocked_kib": 3612,
+        "no_resurrection": true
+      },
+      "frozen_req_008": {
+        "package_sha256": "eb33edce56f0580b384f80bf8e679799b5a73ee3cee474256109e2ab55dae686",
+        "transmitted": 4,
+        "surviving_client_images": 1,
+        "rss_before_kib": 3600,
+        "rss_blocked_kib": 3788,
+        "last_surviving_color": [
+          0,
+          128,
+          100,
+          255
+        ],
+        "no_resurrection": true
+      }
+    },
+    "bracketed_composed_pixels": {
+      "original": "frame-identity-original-bracketed-4jvoy4g8",
+      "corrected": "frame-identity-req008-r1-tktdy5nt",
+      "producer": "unpaced 200x80 inverse 12-bit strips at 60 Hz; per capture, compare decoded pixels with external client monotonic submission time",
+      "sampling": "five compositor screenshots per normal/slow mode; Shell.Screenshot bracket excludes command dispatch and file copy"
+    },
+    "original_direct_waits_and_200_cycles": "wakes-original-complete-e5mknpbe",
+    "original_direct_waits_excludes": {
+      "visible": "First fixture requested unsupported wob timeout. Use separate original-visible result with before/after pixel checks."
+    },
+    "original_mapped_visible_verified": "wakes-original-visible-4r4n755c",
+    "all_record_queue": "perf-animation-req008-exact",
+    "early_p7_candidate": "p7-verification-t3wjidal (Japanese commit and candidate movement; touches and native candidate stacking under correction, excluded from final acceptance)",
+    "clean_early_build": "build-verification-3bfgwud3 (req-008 binary and helper wire suite reproduced in clean source, runtime-independent GCC undefined-behavior traps passed)",
+    "address_sanitizer": "GCC dynamic ASan runtime missing, see build-verification-_gkfvxq_. GCC runtime-independent undefined-behavior traps used for additional checks.",
+    "final_portable_runner_smoke": {
+      "passive": "perf-req-007-passive-mnrqs_ad",
+      "pointer": "perf-req-007-pointer-8vzv5ag1",
+      "keyboard": "perf-req-007-keyboard-hef2782d",
+      "popup": "perf-req-007-popup-73szz5ui",
+      "touch": "perf-req-007-touch-0pg2hx95",
+      "ime": "perf-req-007-ime-nccwjo_z",
+      "waits": "perf-final-waits-smoke-s3ca15n0",
+      "qualification": "One short run per workload validates the repository runner. Locked ceilings use the earlier full 3-repeat final runs.",
+      "composed_pixels": "frame-identity-portable-final-xm9rwn_8"
+    }
+  },
+  "wob_clients": {
+    "software_and_passive": {
+      "executable": "/usr/bin/wob",
+      "version": "Fedora wob-0.15.1-10.fc45.x86_64",
+      "sha256": "803dee220bd5fc99d1e9403823023818c4bf31665712c039681c4529e95f7acf"
+    },
+    "hardware_animation": {
+      "executable": "build/reference/wob",
+      "version": "upstream wob 0.16",
+      "sha256": "2d972de9d9ef719480f4a2630cb3ff1494628b86390cee144f0ca40b6509ad35"
+    }
+  },
+  "software_versions": {
+    "wayland-client": "1.26.0",
+    "wayland-server": "1.26.0",
+    "sdl2": "2.32.74",
+    "gtk4": "4.24.2",
+    "pangocairo": "1.58.2",
+    "xkbcommon": "1.13.1",
+    "pixman-1": "0.46.2",
+    "gio-2.0": "2.90.1",
+    "shell": "51.1",
+    "mutter": "51.1",
+    "gjs": "1.90.1",
+    "mesa": "26.2.7",
+    "ibus": "1.5.35",
+    "ibus_anthy": "1.5.18"
+  }
+}

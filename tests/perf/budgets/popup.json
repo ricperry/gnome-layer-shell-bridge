@@ -1,0 +1,25 @@
+{
+  "method": "Matched native scene, plus incremental measured native input work for Shell and two helper wakes per virtual input event. Other tolerances use baseline formula.",
+  "locked_utc": "2026-11-30T23:16:40.675792+00:00",
+  "extra_shell": {
+    "cpu_percent_one_core": 0.6247781633994909,
+    "voluntary_switches_per_s": 20.74631168937998
+  },
+  "peak_events_per_s": 5.997581914416154,
+  "ceilings": {
+    "popup-fullscreen": {
+      "shell": {
+        "cpu_percent_one_core": 4.6233378386185375,
+        "voluntary_switches_per_s": 378.8339150703276,
+        "rss_peak_kib": 267192
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 32.0,
+        "rss_peak_kib": 18912
+      },
+      "p95_ms": 18.5262,
+      "p99_ms": 19.4612
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+    "uuid": "test-probe@local",
+    "name": "Headless overlay test probe",
+    "description": "Screenshot and virtual input fixture for the private integration test",
+    "shell-version": ["51"]
+}

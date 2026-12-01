@@ -1,0 +1,36 @@
+[package]
+name = "layer-shell-bridge-rust-demo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-or-later"
+
+[features]
+default = ["controller"]
+controller = ["dep:gtk"]
+
+[dependencies]
+wayland-client = "0.31.15"
+wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
+memmap2 = "0.9"
+tempfile = "3"
+libc = "0.2"
+xkbcommon = { version = "0.9.0", default-features = false }
+pangocairo = "0.21.5"
+cairo-rs = "0.21.5"
+pango = "0.21.5"
+glib = "0.21.5"
+gio = "0.21.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+gtk = { package = "gtk4", version = "0.10.3", optional = true }
+
+[[bin]]
+name = "rust-demo-overlay"
+path = "src/bin/overlay.rs"
+
+[[bin]]
+name = "rust-demo"
+path = "src/bin/controller.rs"
+required-features = ["controller"]

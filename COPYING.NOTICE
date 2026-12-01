@@ -1,0 +1,20 @@
+GNOME Layer Shell Bridge
+
+The original implementation, examples, scripts, tests and documentation in
+this repository are free software: you can redistribute them and/or modify
+them under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version (SPDX-License-Identifier: GPL-3.0-or-later).
+
+They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See LICENSE for the complete GNU General Public
+License version 3.
+
+Vendored protocol XML files and their generated protocol declarations retain
+their upstream copyright and permission notices. Those notices are preserved
+in the XML files and reproduced in THIRD_PARTY_NOTICES; they are not replaced
+by this project's license grant. System libraries and Cargo dependencies are
+separate third-party works under their respective licenses.
+
+Source: https://github.com/ricperry/gnome-layer-shell-bridge

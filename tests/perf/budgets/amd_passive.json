@@ -1,0 +1,73 @@
+{
+  "method": "max observed baseline + max(range across repeats, stated floor)",
+  "ceilings": {
+    "disabled-passive": {
+      "shell": {
+        "cpu_percent_one_core": 1.4997713729634814,
+        "voluntary_switches_per_s": 37.741883740203576,
+        "rss_peak_kib": 265648
+      }
+    },
+    "disabled-fullscreen": {
+      "shell": {
+        "cpu_percent_one_core": 2.999257271175404,
+        "voluntary_switches_per_s": 329.13114718858446,
+        "rss_peak_kib": 267700
+      },
+      "p95_ms": 18.3777,
+      "p99_ms": 18.5537
+    },
+    "idle-passive": {
+      "shell": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 31.244926675628214,
+        "rss_peak_kib": 265832
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 20.0,
+        "rss_peak_kib": 19016
+      }
+    },
+    "idle-fullscreen": {
+      "shell": {
+        "cpu_percent_one_core": 3.249079054980191,
+        "voluntary_switches_per_s": 332.4970398058589,
+        "rss_peak_kib": 265844
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 20.0,
+        "rss_peak_kib": 19016
+      },
+      "p95_ms": 18.387600000000003,
+      "p99_ms": 18.4833
+    },
+    "wob-passive": {
+      "shell": {
+        "cpu_percent_one_core": 1.2498914286089668,
+        "voluntary_switches_per_s": 35.243818001087334,
+        "rss_peak_kib": 265528
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 21.124543950899884,
+        "rss_peak_kib": 19356
+      }
+    },
+    "wob-fullscreen": {
+      "shell": {
+        "cpu_percent_one_core": 3.3738823678726653,
+        "voluntary_switches_per_s": 332.2448070687947,
+        "rss_peak_kib": 265640
+      },
+      "helper": {
+        "cpu_percent_one_core": 1.0,
+        "voluntary_switches_per_s": 21.12453111789482,
+        "rss_peak_kib": 19356
+      },
+      "p95_ms": 18.4327,
+      "p99_ms": 18.5592
+    }
+  }
+}

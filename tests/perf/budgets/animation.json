@@ -1,0 +1,29 @@
+{
+  "locked_utc": "2026-11-30T23:11:49.756888+00:00",
+  "baseline_summary_sha256": "efc3cb11f9a5c1a62f634a395f24ed37e40140c1124506d575d953e05fc220cb",
+  "method": "For process CPU use highest observed baseline + max(spread, 1 point of one core). For gfx engine time use highest + max(spread, 10 ms per eight second run). For output p95 and p99 use highest + max(spread, 10% of the highest). Freshness and queue bounds derive from measured frame size, refresh and injected read delay. No thresholds are claimed for arbitrary clients or physical displays.",
+  "ceilings": {
+    "normal": {
+      "shell_cpu_percent": 7.124962484604781,
+      "helper_cpu_percent": 1.8749944219105603,
+      "wob_cpu_percent": 1.6249961718984471,
+      "gfx_engine_ms": 56.786449,
+      "output_p95_ms": 18.3788,
+      "output_p99_ms": 18.452499999999997,
+      "queue_peak_bytes": 311416,
+      "upload_p95_ms": 1.611,
+      "paint_latest_age_p95_ms": 18.27766666666667
+    },
+    "slow": {
+      "shell_cpu_percent": 4.749976093902405,
+      "helper_cpu_percent": 1.7499952187804804,
+      "wob_cpu_percent": 1.6249960156504004,
+      "gfx_engine_ms": 53.254584,
+      "output_p95_ms": 18.4305,
+      "output_p99_ms": 18.6461,
+      "queue_peak_bytes": 311416,
+      "upload_p95_ms": 133.33333333333334,
+      "paint_latest_age_p95_ms": 150.0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.layer-shell-bridge" path="/org/gnome/shell/extensions/layer-shell-bridge/">
+    <key name="toggle-chat" type="as">
+      <default>['&lt;Super&gt;F10']</default>
+      <summary>Toggle overlay chat</summary>
+      <description>Toggle the most recently mapped on-demand keyboard overlay on the focused output. Escape leaves chat.</description>
+    </key>
+    <key name="display-name" type="s">
+      <default>'layer-shell-bridge-0'</default>
+      <summary>Overlay Wayland display</summary>
+      <description>Socket basename for the private overlay display. Disable and re-enable the extension after changing it, then reconnect clients.</description>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,10 @@
+{
+  "uuid": "layer-shell-bridge@local",
+  "name": "GNOME Layer Shell Bridge",
+  "description": "Private Wayland overlays above fullscreen apps, with pointer controls, chat, input methods, touch and menus.",
+  "shell-version": [
+    "51"
+  ],
+  "version": 2,
+  "settings-schema": "org.gnome.shell.extensions.layer-shell-bridge"
+}
