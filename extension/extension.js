@@ -13,6 +13,7 @@ import {Record} from './protocol.js';
 import {KeyboardBridge} from './keyboard.js';
 import {TouchBridge} from './touch.js';
 import {PaintPacer} from './paint.js';
+import {OverlayPresentation} from './presentation.js';
 
 const HEADER_SIZE = 40;
 const MAX_BYTES = 16 * 1024 * 1024;
@@ -74,6 +75,7 @@ export default class LayerShellBridge extends Extension {
         argv.push('--default-output', this._defaultOutput().name);
         this._cancel = new Gio.Cancellable();
         try {
+            this._presentation = new OverlayPresentation(global.compositor, global.stage, this._outputs);
             this._process = launcher.spawnv(argv);
             this._stream = Gio.BufferedInputStream.new_sized(this._process.get_stdout_pipe(), 4096);
             this._pointer = new PointerBridge(this._process.get_stdin_pipe(), this._cancel, error => {
@@ -331,10 +333,13 @@ export default class LayerShellBridge extends Extension {
                 this._pointer.cursorImage(id, content, width, height, length);
                 continue;
             }
+            const firstImage = !actor._pixels;
             if (!sameSize)
                 actor.setImage(content, pw, ph);
             if (actor.x !== x || actor.y !== y || actor.width !== width || actor.height !== height)
                 actor.setGeometry(x, y, width, height);
+            if (firstImage)
+                this._presentation.update();
         }
     }
 
@@ -349,6 +354,7 @@ export default class LayerShellBridge extends Extension {
             if (panel.get_parent() === actor.get_parent())
                 actor.get_parent().set_child_below_sibling(actor, panel);
             this._actors.set(id, actor);
+            this._presentation.add(actor);
             actor.connect('destroy', () => {
                 actor.bridgeDestroyed = true;
                 this._keyboard?.remove(actor);
@@ -362,6 +368,7 @@ export default class LayerShellBridge extends Extension {
     }
 
     _removeActor(id) {
+        this._presentation?.remove(this._actors.get(id));
         this._paint?.remove(id);
         const actor = this._actors.get(id);
         this._keyboard?.remove(actor);
@@ -376,6 +383,9 @@ export default class LayerShellBridge extends Extension {
 
     _stop() {
         this._generation++;
+        // Balance our compositor reference before input/actor cleanup callbacks.
+        this._presentation?.destroy();
+        this._presentation = null;
         this._paint?.destroy();
         this._paint = null;
         this._keyboard?.destroy();

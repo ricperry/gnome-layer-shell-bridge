@@ -89,6 +89,16 @@ export default class Probe extends Extension {
                 focus: global.display.focus_window?.get_title(), modal: Main.modalCount,
                 stage: global.stage.get_key_focus()?.surfaceId ?? 0,
             }));
+        } else if (cmd === 'bridge-presentation-state') {
+            const bridge = Main.extensionManager.lookup('layer-shell-bridge@local')?.stateObj;
+            const actors = [...bridge?._actors?.values() ?? []];
+            const window = global.display.focus_window;
+            GLib.file_set_contents(dir + '/bridge-presentation-state.json', JSON.stringify({
+                held: bridge?._presentation?._held ?? false,
+                actors: actors.length, images: actors.filter(actor => actor._pixels && actor.is_mapped()).length,
+                focus: window?.get_title(), fullscreen: window?.is_fullscreen(),
+                modal: Main.modalCount, stage: global.stage.get_key_focus()?.surfaceId ?? 0,
+            }));
         } else if (cmd.startsWith('window-monitor:')) {
             global.display.focus_window?.move_to_monitor(Number(cmd.split(':')[1]));
         } else if (cmd === 'unfullscreen') {

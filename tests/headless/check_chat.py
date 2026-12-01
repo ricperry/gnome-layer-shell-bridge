@@ -59,6 +59,18 @@ def check(work, results):
             command('keyboard-state')
             state = json.loads((work / 'keyboard-state.json').read_text())
             assert state['modal'] == 0 and state['stage'] == 0 and state['focus'] == title, state
+        def presentation(visible):
+            def ready():
+                nonlocal state
+                command('bridge-presentation-state')
+                state = json.loads((work / 'bridge-presentation-state.json').read_text())
+                return state['images'] > 0 if visible else state['actors'] == 0
+            state = None
+            # Client readiness logs can precede the asynchronous image upload.
+            wait(ready, 'bridge image arrival/removal')
+            assert state['held'] == visible, state
+            assert state['focus'] == 'Pointer lock fixture' and state['fullscreen'], state
+            assert state['modal'] == 0 and state['stage'] == 0, state
         launch('bus','dbus-daemon','--session','--nofork','--address=' + bus)
         wait(lambda: (work / 'run/bus').is_socket(), 'private bus')
         call('gnome-extensions','install',str(BUILD / (UUID + '.zip')))
@@ -76,6 +88,7 @@ def check(work, results):
         time.sleep(.8); command('dismiss'); command('activate:Pointer lock fixture')
         command('aim'); command('key-tap:q')
         wait(lambda: 'GAME KEY + Q' in read('game') and '.locked()' in read('game'), 'locked SDL target')
+        presentation(False)
         def helper_pid():
             for child in (Path('/proc') / str(shell.pid) / 'task' / str(shell.pid) / 'children').read_text().split():
                 try:
@@ -85,6 +98,9 @@ def check(work, results):
         def start_chat(tag):
             proc = launch(tag, overlay_binary(BUILD), '--display', socket.name, '--chat', environment=env)
             wait(lambda: 'CHAT_READY' in read(tag) and 'CHAT_KEYMAP' in read(tag) and 'CHAT_REPEAT_INFO' in read(tag), 'chat keymap/repeat ready: ' + tag)
+            # Check real production ownership before any screenshot or shortcut
+            # can change Shell's compositing/modal state or take game focus.
+            presentation(True)
             command('chat-hotkey')
             wait(lambda: 'CHAT_FOCUS_IN' in read(tag), 'shortcut chat focus: ' + tag)
             return proc
@@ -122,22 +138,22 @@ def check(work, results):
         clean_focus('Fullscreen bridge test'); stop(underlay)
         command('activate:Pointer lock fixture'); time.sleep(.2)
         # Repeated last-keyboard disconnects must release the native keymap reader.
-        stop(chat); time.sleep(.25)
+        stop(chat); time.sleep(.25); presentation(False)
         base_fds = len(list((Path('/proc') / str(helper_pid()) / 'fd').iterdir()))
         for n in range(3):
             proc = start_chat('cycle-' + str(n)); command('key-down:k'); stop(proc)
-            command('key-up:k'); time.sleep(.25); clean_focus()
+            command('key-up:k'); time.sleep(.25); clean_focus(); presentation(False)
             assert len(list((Path('/proc') / str(helper_pid()) / 'fd').iterdir())) <= base_fds, 'native reader fd leak'
         before = read('game').count('GAME KEY + F10')
         command('chat-hotkey')
         wait(lambda: read('game').count('GAME KEY + F10') > before, 'unused chat shortcut passes to game')
         # Helper death and extension disable both dismiss an active held key.
         proc = start_chat('helper-exit'); command('key-down:k')
-        os.kill(helper_pid(), 15); command('key-up:k'); time.sleep(.3); clean_focus()
+        os.kill(helper_pid(), 15); command('key-up:k'); time.sleep(.3); clean_focus(); presentation(False)
         call('gnome-extensions','disable',UUID); call('gnome-extensions','enable',UUID)
         wait(socket.is_socket, 'helper restart')
         proc = start_chat('disable'); command('key-down:k')
-        call('gnome-extensions','disable',UUID); command('key-up:k'); time.sleep(.3); clean_focus()
+        call('gnome-extensions','disable',UUID); command('key-up:k'); time.sleep(.3); clean_focus(); presentation(False)
         command('key-tap:c'); wait(lambda: 'GAME KEY + C' in read('game'), 'game input after disable')
         controller = launch('controller', *controller_command(ROOT))
         time.sleep(.8); command('activate:' + controller_title()); command('shot:chat-controller')
@@ -145,6 +161,7 @@ def check(work, results):
         stop(controller)
         assert 'JS ERROR' not in read('shell') and 'TypeError' not in read('shell'), read('shell')
         (results / 'acceptance.json').write_text(json.dumps({'pointer_lock':True,'keymap_repeat':True,'modifiers_layout':True,
+            'presentation_before_capture_or_shortcut':True,'presentation_removal_cleanup':True,
             'held_key':True,'utf8':True,'layout_change_held_key':True,'client_crash_cycles':3,'focus_switch':True,'helper_exit':True,'disable':True},indent=2))
 
 

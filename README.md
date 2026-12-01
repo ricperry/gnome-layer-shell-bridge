@@ -2,6 +2,14 @@
 
 Run shared-memory Wayland overlays above fullscreen applications on GNOME Shell 51. The extension hosts a small private layer-shell display; ordinary application windows stay on Mutter's desktop display. Passive overlays pass input through, clickable controls keep game keyboard focus, and a user shortcut can activate chat over a pointer-locked game.
 
+While a mapped overlay image overlaps an active output, the bridge holds one
+Mutter compositor unredirect inhibitor so a game's native scanout optimization
+cannot bypass Shell-drawn overlays. It releases that reference when the final
+image disappears, moves offscreen, or the helper/extension stops. This is event
+driven and queues one repaint per transition. An idle bridge does not inhibit
+scanout. GNOME 51 exposes this control for the whole compositor, so a visible
+overlay can also affect scanout eligibility on other monitors.
+
 Source: <https://github.com/ricperry/gnome-layer-shell-bridge>. Start with the native [Rust example](examples/rust-demo/README.md) or the [application integration guide](INTEGRATION.md). The original C renderer/Python controller remain available as reference clients. This project has not been integrated with or verified against Discord.
 
 ## Fresh checkout and prerequisites
@@ -103,6 +111,8 @@ make check-perf
 ```
 
 The packaged suites check exact wob pixels/pass-through, committed input regions, cursor/scroll/drag ownership, popup lifecycle, mixed 100/125/150% outputs and native glyphs, on-demand chat over a locked SDL Wayland game, host layouts/repeat, real Anthy and independent virtual touch. Screenshots/logs are saved under the printed `build/*-verification-*` directories. Virtual devices do not establish physical touchscreen acceptance.
+
+The chat suite also checks presentation ownership before any screenshot or chat shortcut. A physical-monitor check confirmed passive chat visible over Cyberpunk 2077's main menu. The game reported windowed borderless mode at 3840×2160 with HDR10 PQ. Hardware direct-scanout state was not measured.
 
 Rust functional coverage: nine unit tests and all four packaged private GNOME suites passed with the final Rust controller/renderer pair. The mixed-output suite compares the original native reference glyphs exactly at 100%, 125% and 150%; a separate raw-pixel comparison matches notification counters 1 and 20, mute and touch at 150%. Real Anthy, independent virtual touch, popup ownership and locked-game chat use the same fixtures as the references. These are functional results, not new CPU/GPU/wakeup measurements.
 

@@ -50,7 +50,7 @@ stage: all $(LICENSE_FILES)
 	cp build/bridge-helper $(LICENSE_FILES) build/stage/$(UUID)/
 package: stage
 	rm -f build/$(UUID).zip
-	cd build/stage/$(UUID) && zip -r ../../$(UUID).zip extension.js input.js keyboard.js text.js utf8.js touch.js writer.js protocol.js paint.js prefs.js displayName.js metadata.json bridge-helper schemas $(LICENSE_FILES)
+	cd build/stage/$(UUID) && zip -r ../../$(UUID).zip extension.js input.js keyboard.js text.js utf8.js touch.js writer.js protocol.js paint.js presentation.js prefs.js displayName.js metadata.json bridge-helper schemas $(LICENSE_FILES)
 check: all
 	build/bridge-helper --help
 	python3 -m py_compile scripts/demo.py scripts/capture-frames.py tests/headless/check.py tests/headless/underlay.py
@@ -60,6 +60,7 @@ check: all
 	python3 tests/check-popups.py
 	python3 tests/check-render.py
 	gjs -m tests/check-paint.js
+	gjs -m tests/check-presentation.js
 	gjs -m tests/check-writer.js
 	gjs -m tests/check-utf8.js
 	GI_TYPELIB_PATH=/usr/lib64/mutter-51 LD_LIBRARY_PATH=/usr/lib64/mutter-51 gjs -m tests/check-touch.js

@@ -167,6 +167,17 @@ advertised version and the version your client supports.
 | Buffers | `wl_shm` ARGB8888 with premultiplied alpha, or XRGB8888. DMA-BUF is unsupported. |
 | Size and scale | 1–4096 pixels per dimension and at most 16 MiB per image. Integer buffer scale 1–8, or fractional-scale-v1 with a viewporter destination. |
 
+The extension requests normal compositing while a committed, mapped overlay
+image intersects an active output. This prevents Mutter 51's native onscreen
+optimization from bypassing Shell chrome over a fullscreen or borderless game;
+opening screenshot mode is not required. Ownership is shared across bridge
+surfaces and released on the final unmap/destroy, offscreen transition, helper
+exit/restart, or extension disable. There is no polling or periodic repaint.
+GNOME 51's public GI unredirect API is compositor-wide, with no per-output
+equivalent. A visible overlay can therefore affect scanout on other outputs.
+The implementation follows [Shell's balanced modal unredirect ownership](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/51.1/js/ui/main.js)
+and [Mutter's native onscreen eligibility check](https://gitlab.gnome.org/GNOME/mutter/-/blob/51.1/src/compositor/meta-compositor-view-native.c).
+
 A zero requested width or height requires opposite anchors in that dimension.
 Pixel updates incur a CPU copy and texture upload; bounded small damage can update a rectangle, and queued full frames can be superseded safely. Frame callbacks follow Shell paint and provide pacing. See the retained workload limits in [VERIFICATION.md](VERIFICATION.md). [Bridge source](src/bridge-helper.c)
 
